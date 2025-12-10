@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   description:
     "Discover exquisite bridal collections, lehengas, gowns, sarees, and designer suits at Naysa Fashion by Rajan Gupta. Premium fashion boutique in Panipat, Haryana.",
   keywords: "bridal wear, lehenga, saree, gown, designer suits, traditional wear, western wear, Panipat fashion",
-    generator: 'v0.app'
+  generator: 'v0.app',
+  // ❌ REMOVED: icons: 'app/icon.png' (Next.js automatically finds app/icon.png)
 }
 
 export default function RootLayout({
@@ -32,7 +33,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${inter.variable} font-sans antialiased`}>
+      {/* 👇 This part is correct and fixes the console error */}
+      <body
+        className={`${cormorant.variable} ${inter.variable} font-sans antialiased`}
+        suppressHydrationWarning={true}
+      >
         <CartProvider>
           {children}
           <CartDrawer />
